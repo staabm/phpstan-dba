@@ -113,6 +113,16 @@ final class PdoStatementExecuteMethodRule implements Rule
                 // make error messages unique
                 $errors[$error] = $error;
             }
+
+            // prepare() sees the query without its values, so the query is validated here with the values given to execute()
+            $syntaxErrors = [];
+            foreach ($queryReflection->resolvePreparedQueryStrings($queryExpr, $parameterTypes, $scope) as $queryString) {
+                $queryError = $queryReflection->validateQueryString($queryString);
+                if (null !== $queryError) {
+                    $error = $queryError->asRuleMessage();
+                    $syntaxErrors[$error] = $error;
+                }
+            }
         } catch (UnresolvableQueryException $exception) {
             return [
                 RuleErrorBuilder::message($exception->asRuleMessage())->tip($exception::getTip())->identifier('dba.unresolvableQuery')->line($methodCall->getStartLine())->build(),
@@ -120,6 +130,9 @@ final class PdoStatementExecuteMethodRule implements Rule
         }
 
         $ruleErrors = [];
+        foreach ($syntaxErrors as $error) {
+            $ruleErrors[] = RuleErrorBuilder::message($error)->identifier('dba.syntaxError')->line($methodCall->getStartLine())->build();
+        }
         foreach ($errors as $error) {
             $ruleErrors[] = RuleErrorBuilder::message($error)->identifier('dba.invalidPlaceholder')->line($methodCall->getStartLine())->build();
         }
