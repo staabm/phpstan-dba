@@ -114,9 +114,10 @@ final class PdoStatementExecuteMethodRule implements Rule
                 $errors[$error] = $error;
             }
 
-            // prepare() sees the query without its values, so the query is validated here with the values given to execute()
+            // prepare() sees the query without its values, so the query is validated here with the values given to execute().
+            // A query without values was validated by prepare() already.
             $syntaxErrors = [];
-            foreach ($queryReflection->resolvePreparedQueryStrings($queryExpr, $parameterTypes, $scope) as $queryString) {
+            foreach ([] === $parameters ? [] : $queryReflection->resolvePreparedQueryStrings($queryExpr, $parameterTypes, $scope) as $queryString) {
                 $queryError = $queryReflection->validateQueryString($queryString);
                 if (null !== $queryError) {
                     $error = $queryError->asRuleMessage();
