@@ -399,9 +399,6 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email FROM ada WHERE adaid = \'1\'' => 
     array (
-      'error' => 
-      \staabm\PHPStanDba\Valid::__set_state(array(
-      )),
       'result' => 
       array (
         5 => 
@@ -593,9 +590,6 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid  FROM ada  WHERE email = \'a\'' => 
     array (
-      'error' => 
-      \staabm\PHPStanDba\Valid::__set_state(array(
-      )),
       'result' => 
       array (
         5 => 
@@ -606,9 +600,6 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada' => 
     array (
-      'error' => 
-      \staabm\PHPStanDba\Valid::__set_state(array(
-      )),
       'result' => 
       array (
         5 => 
@@ -640,6 +631,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\' OR adaid = \'1\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -650,6 +644,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\' OR adaid = \'1\' and email = \'hello world\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -750,9 +747,6 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid, gesperrt, freigabe1u1 FROM ada WHERE adaid = \'1\'' => 
     array (
-      'error' => 
-      \staabm\PHPStanDba\Valid::__set_state(array(
-      )),
       'result' => 
       array (
         5 => 

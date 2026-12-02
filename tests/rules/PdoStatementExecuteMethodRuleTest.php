@@ -181,10 +181,6 @@ class PdoStatementExecuteMethodRuleTest extends RuleTestCase
                     99,
                 ],
                 [
-                    "Query error: Unknown column 'adakzid' in 'where clause' (1054).",
-                    110,
-                ],
-                [
                     "Query error: Unknown column 'payload' in 'field list' (1054).",
                     137,
                 ],
@@ -202,10 +198,6 @@ class PdoStatementExecuteMethodRuleTest extends RuleTestCase
                     99,
                 ],
                 [
-                    "Query error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'adakzid' in 'where clause' (42S22).",
-                    110,
-                ],
-                [
                     "Query error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'payload' in 'field list' (42S22).",
                     137,
                 ],
@@ -221,10 +213,6 @@ class PdoStatementExecuteMethodRuleTest extends RuleTestCase
                 [
                     "Query error: SQLSTATE[42601]: Syntax error: 7 ERROR:  zero-length delimited identifier at or near \"\"\"\"\nLINE 3:                 COALESCE(NULLIF(email, \"\"), email) AS email\n                                               ^ (42601).",
                     99,
-                ],
-                [
-                    "Query error: SQLSTATE[42703]: Undefined column: 7 ERROR:  column \"adakzid\" does not exist\nLINE 2:             where adakzid = 15 LIMIT 0\n                          ^\nHINT:  Perhaps you meant to reference the column \"ada.adaid\". (42703).",
-                    110,
                 ],
                 [
                     "Query error: SQLSTATE[42703]: Undefined column: 7 ERROR:  column \"payload\" does not exist\nLINE 1: SELECT payload ->> '\$.\"dash-separated\"' = 'bar' FROM ada WHE...\n               ^ (42703).",

@@ -25,6 +25,13 @@ class Foo
         $stmt->execute();
     }
 
+    public function withoutValues(PDO $pdo)
+    {
+        // reported by the prepare() rule
+        $stmt = $pdo->prepare('SELECT emial FROM ada');
+        $stmt->execute();
+    }
+
     public function valid(PDO $pdo, int $adaid)
     {
         $stmt = $pdo->prepare('SELECT email FROM ada WHERE adaid = :adaid');
