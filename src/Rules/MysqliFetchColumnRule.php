@@ -80,9 +80,6 @@ final class MysqliFetchColumnRule implements Rule
             }
 
             $resultType = $scope->getType($args[0]->value);
-            if (! ($resultType instanceof MysqliResultObjectType)) {
-                return [];
-            }
 
             $columnArg = $args[1];
         } else { // MethodCall
@@ -93,9 +90,6 @@ final class MysqliFetchColumnRule implements Rule
             }
 
             $resultType = $scope->getType($node->var);
-            if (! $resultType instanceof MysqliResultObjectType) {
-                return [];
-            }
 
             $reflection = $scope->getMethodReflection($resultType, $node->name->toString());
             if ($reflection === null) {
@@ -120,8 +114,10 @@ final class MysqliFetchColumnRule implements Rule
             $columnArg = $args[0];
         }
 
-
-        $rowType = $resultType->getRowType();
+        $rowType = MysqliResultObjectType::getUnionRowType($resultType);
+        if ($rowType === null) {
+            return [];
+        }
         $numericRowType = MysqliResultObjectType::getRowTypeForMode($rowType);
         if ($numericRowType === null) {
             return [];

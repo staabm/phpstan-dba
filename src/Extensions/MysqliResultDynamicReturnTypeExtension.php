@@ -174,7 +174,7 @@ final class MysqliResultDynamicReturnTypeExtension implements DynamicFunctionRet
                 break;
         }
 
-        $rowType = $this->getRowType($scope->getType($args[0]->value));
+        $rowType = MysqliResultObjectType::getUnionRowType($scope->getType($args[0]->value));
         if ($rowType === null) {
             return null;
         }
@@ -310,7 +310,7 @@ final class MysqliResultDynamicReturnTypeExtension implements DynamicFunctionRet
                 break;
         }
 
-        $rowType = $this->getRowType($resultType);
+        $rowType = MysqliResultObjectType::getUnionRowType($resultType);
         if ($rowType === null) {
             return null;
         }
@@ -364,29 +364,6 @@ final class MysqliResultDynamicReturnTypeExtension implements DynamicFunctionRet
         }
 
         return null;
-    }
-
-    private function getRowType(Type $resultType): ?Type
-    {
-        if ($resultType instanceof MysqliResultObjectType) {
-            return $resultType->getRowType();
-        }
-
-        if (! $resultType instanceof UnionType) {
-            return null;
-        }
-
-        $rowTypes = [];
-        foreach ($resultType->getTypes() as $type) {
-            $rowType = $this->getRowType($type);
-            if ($rowType === null) {
-                return null;
-            }
-
-            $rowTypes[] = $rowType;
-        }
-
-        return TypeCombinator::union(...$rowTypes);
     }
 
     /**

@@ -59,24 +59,60 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
                 21,
             ],
             [
-                'Column offset 0|999 may be out of range; valid offsets are 0|1|2.',
+                'Column offset -1 is out of range; valid offsets are 0|1|2.',
                 24,
             ],
             [
-                'Column offset int<0, 8> may be out of range; valid offsets are 0|1|2.',
+                'Column offset 1001 is out of range; valid offsets are 0|1|2.',
                 28,
             ],
             [
-                'Column offset 999 is out of range; valid offsets are 0|1|2.',
-                43,
-            ],
-            [
-                'Column offset 0|999 may be out of range; valid offsets are 0|1|2.',
-                46,
+                'Column offset 0|9 may be out of range; valid offsets are 0|1|2.',
+                31,
             ],
             [
                 'Column offset int<0, 8> may be out of range; valid offsets are 0|1|2.',
+                35,
+            ],
+            [
+                'Column offset 3 is out of range; valid offsets are 0|1|2.',
+                39,
+            ],
+            [
+                'Column offset 7 is out of range; valid offsets are 0|1.',
+                46,
+            ],
+            [
+                'Column offset int<2, max> may be out of range; valid offsets are 0|1|2.',
                 50,
+            ],
+            [
+                'Column offset -2 is out of range; valid offsets are 0|1|2.',
+                65,
+            ],
+            [
+                'Column offset 999 is out of range; valid offsets are 0|1|2.',
+                68,
+            ],
+            [
+                'Column offset 0|9 may be out of range; valid offsets are 0|1|2.',
+                71,
+            ],
+            [
+                'Column offset int<0, 8> may be out of range; valid offsets are 0|1|2.',
+                75,
+            ],
+            [
+                'Column offset 3 is out of range; valid offsets are 0|1|2.',
+                79,
+            ],
+            [
+                'Column offset 7 is out of range; valid offsets are 0|1.',
+                86,
+            ],
+            [
+                'Column offset int<2, max> may be out of range; valid offsets are 0|1|2.',
+                90,
             ],
         ]);
     }
@@ -96,8 +132,36 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
                 21,
             ],
             [
+                'Column offset -1 is out of range; valid offsets are 0|1|2.',
+                24,
+            ],
+            [
+                'Column offset 1001 is out of range; valid offsets are 0|1|2.',
+                28,
+            ],
+            [
+                'Column offset 3 is out of range; valid offsets are 0|1|2.',
+                39,
+            ],
+            [
+                'Column offset 7 is out of range; valid offsets are 0|1.',
+                46,
+            ],
+            [
+                'Column offset -2 is out of range; valid offsets are 0|1|2.',
+                65,
+            ],
+            [
                 'Column offset 999 is out of range; valid offsets are 0|1|2.',
-                43,
+                68,
+            ],
+            [
+                'Column offset 3 is out of range; valid offsets are 0|1|2.',
+                79,
+            ],
+            [
+                'Column offset 7 is out of range; valid offsets are 0|1.',
+                86,
             ],
         ]);
     }

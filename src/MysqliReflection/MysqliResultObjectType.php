@@ -11,6 +11,7 @@ use PHPStan\Type\IsSuperTypeOfResult;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
+use PHPStan\Type\UnionType;
 
 final class MysqliResultObjectType extends ObjectType
 {
@@ -37,6 +38,29 @@ final class MysqliResultObjectType extends ObjectType
         }
 
         return $this->rowType;
+    }
+
+    public static function getUnionRowType(Type $resultType): ?Type
+    {
+        if ($resultType instanceof MysqliResultObjectType) {
+            return $resultType->getRowType();
+        }
+
+        if (! $resultType instanceof UnionType) {
+            return null;
+        }
+
+        $rowTypes = [];
+        foreach ($resultType->getTypes() as $type) {
+            $rowType = Self::getUnionRowType($type);
+            if ($rowType === null) {
+                return null;
+            }
+
+            $rowTypes[] = $rowType;
+        }
+
+        return TypeCombinator::union(...$rowTypes);
     }
 
     public static function getRowTypeForMode(Type $rowType, int $mode = self::MYSQLI_NUM): ?Type
