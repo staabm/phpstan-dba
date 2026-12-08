@@ -18,28 +18,71 @@ use PHPStan\Reflection\MethodReflection;
 final class PhpDocUtil
 {
     /**
+     * @api
+     *
+     * @param CallLike|MethodReflection $callLike
+     */
+    public static function matchTaintEscape($callLike, Scope $scope): ?string
+    {
+        if ($callLike instanceof CallLike) {
+            if (
+                $callLike instanceof FuncCall
+                && $callLike->name instanceof Name
+                && \in_array(
+                    strtolower($scope->resolveName($callLike->name)),
+                    ['mysqli_real_escape_string', 'mysqli_escape_string', 'pg_escape_string', 'pg_escape_bytea'],
+                    true
+                )
+            ) {
+                return 'sql';
+            }
+
+            $methodReflection = self::getMethodReflection($callLike, $scope);
+        } else {
+            $methodReflection = $callLike;
+        }
+
+        if (
+            null !== $methodReflection
+            && \in_array(strtolower($methodReflection->getName()), ['real_escape_string', 'escape_string'], true)
+            && mysqli::class === $methodReflection->getDeclaringClass()->getName()
+        ) {
+            return 'sql';
+        }
+
+        // XXX does not yet support conditional escaping
+        // https://psalm.dev/docs/security_analysis/avoiding_false_positives/#conditional-escaping-tainted-input
+        if (null !== $methodReflection) {
+            // atm no resolved phpdoc for methods
+            // see https://github.com/phpstan/phpstan/discussions/7657
+            $phpDocString = $methodReflection->getDocComment();
+            if (null !== $phpDocString && 1 === preg_match('/@psalm-taint-escape\s+(\S+).*$/m', $phpDocString, $matches)) {
+                return $matches[1];
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * @internal
      */
     public static function matchSqlEscapePlaceholder(CallLike $callLike, Scope $scope): ?string
     {
-        if ($callLike instanceof FuncCall && $callLike->name instanceof Name) {
-            $functionName = strtolower($scope->resolveName($callLike->name));
-            if ('pg_escape_literal' === $functionName) {
-                return "'1'";
-            }
-
-            if (\in_array($functionName, ['mysqli_real_escape_string', 'mysqli_escape_string', 'pg_escape_string', 'pg_escape_bytea'], true)) {
-                return '1';
-            }
+        if (
+            $callLike instanceof FuncCall
+            && $callLike->name instanceof Name
+            && 'pg_escape_literal' === strtolower($scope->resolveName($callLike->name))
+        ) {
+            return "'1'";
         }
 
+        $methodReflection = null;
         if ($callLike instanceof MethodCall && $callLike->name instanceof Identifier) {
             $methodReflection = $scope->getMethodReflection(
                 $scope->getType($callLike->var),
                 $callLike->name->name
             );
-        } else {
-            $methodReflection = self::getMethodReflection($callLike, $scope);
         }
 
         if (
@@ -50,27 +93,8 @@ final class PhpDocUtil
             return "'1'";
         }
 
-        if (
-            null !== $methodReflection
-            && \in_array(strtolower($methodReflection->getName()), ['real_escape_string', 'escape_string'], true)
-            && mysqli::class === $methodReflection->getDeclaringClass()->getName()
-        ) {
+        if ('sql' === self::matchTaintEscape($callLike, $scope)) {
             return '1';
-        }
-
-        // XXX does not yet support conditional escaping
-        // https://psalm.dev/docs/security_analysis/avoiding_false_positives/#conditional-escaping-tainted-input
-        if (null !== $methodReflection) {
-            // atm no resolved phpdoc for methods
-            // see https://github.com/phpstan/phpstan/discussions/7657
-            $phpDocString = $methodReflection->getDocComment();
-            if (
-                null !== $phpDocString
-                && 1 === preg_match('/@psalm-taint-escape\s+(\S+).*$/m', $phpDocString, $matches)
-                && 'sql' === $matches[1]
-            ) {
-                return '1';
-            }
         }
 
         return null;
