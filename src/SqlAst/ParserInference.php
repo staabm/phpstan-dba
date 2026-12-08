@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace staabm\PHPStanDba\SqlAst;
 
-use PHPStan\ShouldNotHappenException;
 use PHPStan\Type\Constant\ConstantArrayType;
 use PHPStan\Type\Constant\ConstantIntegerType;
 use PHPStan\Type\Constant\ConstantStringType;
@@ -139,10 +138,6 @@ final class ParserInference
             // not parsable atm, return un-narrowed type
             return $resultType;
         }
-        if (null === $selectColumns) {
-            throw new ShouldNotHappenException();
-        }
-
         $queryScope = new QueryScope($fromTable, $joins, $where, $groupBy !== null);
 
         // If we're selecting '*', get the selected columns from the table

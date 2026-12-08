@@ -15,15 +15,15 @@ class Foo
     public function escape(mysqli $mysqli, int $i, float $f, $n, string $s, $nonE, string $numericString)
     {
         assertType('numeric-string', mysqli_real_escape_string($mysqli, (string) $i));
-        assertType('numeric-string', mysqli_real_escape_string($mysqli, (string) $f));
-        assertType('numeric-string', mysqli_real_escape_string($mysqli, (string) $n));
+        assertType('non-empty-string', mysqli_real_escape_string($mysqli, (string) $f));
+        assertType('non-empty-string', mysqli_real_escape_string($mysqli, (string) $n));
         assertType('numeric-string', mysqli_real_escape_string($mysqli, $numericString));
         assertType('non-empty-string', mysqli_real_escape_string($mysqli, $nonE));
         assertType('string', mysqli_real_escape_string($mysqli, $s));
 
         assertType('numeric-string', $mysqli->real_escape_string((string) $i));
-        assertType('numeric-string', $mysqli->real_escape_string((string) $f));
-        assertType('numeric-string', $mysqli->real_escape_string((string) $n));
+        assertType('non-empty-string', $mysqli->real_escape_string((string) $f));
+        assertType('non-empty-string', $mysqli->real_escape_string((string) $n));
         assertType('numeric-string', $mysqli->real_escape_string($numericString));
         assertType('non-empty-string', $mysqli->real_escape_string($nonE));
         assertType('string', $mysqli->real_escape_string($s));
@@ -48,7 +48,25 @@ class Foo
             assertType('string', $row['email']);
         }
 
+        $result = mysqli_query($mysqli, 'SELECT email, adaid FROM ada WHERE adaid='.mysqli_escape_string($mysqli, (string) $f));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
+        $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->escape_string((string) $f));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string((string) $n));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
+        $result = mysqli_query($mysqli, 'SELECT email, adaid FROM ada WHERE adaid='.mysqli_real_escape_string($mysqli, (string) $f));
         foreach ($result as $row) {
             assertType('int<-32768, 32767>', $row['adaid']);
             assertType('string', $row['email']);
@@ -60,11 +78,10 @@ class Foo
             assertType('string', $row['email']);
         }
 
-        // when quote() cannot return a numeric-string, we can't infer the precise result-type
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string($s));
-        assertType('mysqli_result|true', $result);
+        assertType('mysqli_result', $result);
 
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string($nonE));
-        assertType('mysqli_result|true', $result);
+        assertType('mysqli_result', $result);
     }
 }

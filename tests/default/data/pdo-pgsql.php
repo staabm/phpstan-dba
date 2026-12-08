@@ -23,4 +23,23 @@ class Foo
             assertType('array{max: int<-32768, 32767>|null, min: int<-32768, 32767>|null, count: int, avg: float|null}', $row);
         }
     }
+
+    public function escapedQuery(PDO $pdo, $connection, string $value)
+    {
+        $stmt = $pdo->query(
+            'SELECT email, adaid FROM ada WHERE adaid=' . pg_escape_literal($connection, $value),
+            PDO::FETCH_ASSOC
+        );
+        foreach ($stmt as $row) {
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
+        }
+
+        $stmt = $pdo->query(
+            "SELECT email, adaid FROM ada WHERE email='" . pg_escape_string($connection, $value) . "'",
+            PDO::FETCH_ASSOC
+        );
+        foreach ($stmt as $row) {
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
+        }
+    }
 }
