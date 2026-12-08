@@ -1,0 +1,20 @@
+src/PhpDoc/PhpDocUtil.php
+  s_5295e6244ab1c5::t_53a3decde64dde 21,23,25-28,31-32,41-42,53-57,61-73
+  s_5295e6244ab1c5::t_2049fc12285dff 74-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f39060de19b89c454ba967b8574d80ab51f95efe",
+  "prompts": {},
+  "sessions": {
+    "s_5295e6244ab1c5": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "04029aa1-501b-4252-99de-510fb546765e",
+        "model": "unknown"
+      },
+      "human_author": "Markus Staab <markus.staab@redaxo.de>"
+    }
+  }
+}
