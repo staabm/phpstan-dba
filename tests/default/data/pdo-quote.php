@@ -63,15 +63,14 @@ class Foo
             assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
 
-        // (string) of a float/numeric can be non-numeric (e.g. 'INF', 'NAN'), so we can't infer the precise result-type
         $stmt = $pdo->query('SELECT email, adaid FROM ada WHERE adaid='.$pdo->quote((string) $f), PDO::FETCH_ASSOC);
         foreach ($stmt as $row) {
-            assertType('array<string, float|int|string|null>', $row);
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
 
         $stmt = $pdo->query('SELECT email, adaid FROM ada WHERE adaid='.$pdo->quote((string) $n), PDO::FETCH_ASSOC);
         foreach ($stmt as $row) {
-            assertType('array<string, float|int|string|null>', $row);
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
 
         $stmt = $pdo->query('SELECT email, adaid FROM ada WHERE adaid='.$pdo->quote($numericString), PDO::FETCH_ASSOC);
@@ -79,15 +78,14 @@ class Foo
             assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
 
-        // when quote() cannot return a numeric-string, we can't infer the precise result-type
         $stmt = $pdo->query('SELECT email, adaid FROM ada WHERE adaid='.$pdo->quote($s), PDO::FETCH_ASSOC);
         foreach ($stmt as $row) {
-            assertType('array<string, float|int|string|null>', $row);
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
 
         $stmt = $pdo->query('SELECT email, adaid FROM ada WHERE adaid='.$pdo->quote($nonE), PDO::FETCH_ASSOC);
         foreach ($stmt as $row) {
-            assertType('array<string, float|int|string|null>', $row);
+            assertType('array{email: string, adaid: int<-32768, 32767>}', $row);
         }
     }
 }

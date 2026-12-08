@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace staabm\PHPStanDba\PhpDoc;
 
 use mysqli;
+use PDO;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\FuncCall;
+use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
@@ -26,7 +28,11 @@ final class PhpDocUtil
             if (
                 $callLike instanceof FuncCall
                 && $callLike->name instanceof Name
-                && 'mysqli_real_escape_string' === strtolower($scope->resolveName($callLike->name))
+                && \in_array(
+                    strtolower($scope->resolveName($callLike->name)),
+                    ['mysqli_real_escape_string', 'mysqli_escape_string', 'pg_escape_string', 'pg_escape_bytea'],
+                    true
+                )
             ) {
                 return 'sql';
             }
@@ -38,7 +44,7 @@ final class PhpDocUtil
 
         if (
             null !== $methodReflection
-            && 'real_escape_string' === strtolower($methodReflection->getName())
+            && \in_array(strtolower($methodReflection->getName()), ['real_escape_string', 'escape_string'], true)
             && mysqli::class === $methodReflection->getDeclaringClass()->getName()
         ) {
             return 'sql';
@@ -53,6 +59,42 @@ final class PhpDocUtil
             if (null !== $phpDocString && 1 === preg_match('/@psalm-taint-escape\s+(\S+).*$/m', $phpDocString, $matches)) {
                 return $matches[1];
             }
+        }
+
+        return null;
+    }
+
+    /**
+     * @internal
+     */
+    public static function matchSqlEscapePlaceholder(CallLike $callLike, Scope $scope): ?string
+    {
+        if (
+            $callLike instanceof FuncCall
+            && $callLike->name instanceof Name
+            && 'pg_escape_literal' === strtolower($scope->resolveName($callLike->name))
+        ) {
+            return "'1'";
+        }
+
+        $methodReflection = null;
+        if ($callLike instanceof MethodCall && $callLike->name instanceof Identifier) {
+            $methodReflection = $scope->getMethodReflection(
+                $scope->getType($callLike->var),
+                $callLike->name->name
+            );
+        }
+
+        if (
+            null !== $methodReflection
+            && 'quote' === strtolower($methodReflection->getName())
+            && PDO::class === $methodReflection->getDeclaringClass()->getName()
+        ) {
+            return "'1'";
+        }
+
+        if ('sql' === self::matchTaintEscape($callLike, $scope)) {
+            return '1';
         }
 
         return null;

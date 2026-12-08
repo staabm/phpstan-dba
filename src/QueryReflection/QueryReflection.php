@@ -368,8 +368,9 @@ final class QueryReflection
                 return $placeholder;
             }
 
-            if ('sql' === PhpDocUtil::matchTaintEscape($queryExpr, $scope)) {
-                return '1';
+            $sqlEscapePlaceholder = PhpDocUtil::matchSqlEscapePlaceholder($queryExpr, $scope);
+            if (null !== $sqlEscapePlaceholder) {
+                return $sqlEscapePlaceholder;
             }
         }
 

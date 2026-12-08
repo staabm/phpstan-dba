@@ -48,6 +48,18 @@ class Foo
             assertType('string', $row['email']);
         }
 
+        $result = mysqli_query($mysqli, 'SELECT email, adaid FROM ada WHERE adaid='.mysqli_escape_string($mysqli, (string) $f));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
+        $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->escape_string((string) $f));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string((string) $n));
         foreach ($result as $row) {
             assertType('int<-32768, 32767>', $row['adaid']);
