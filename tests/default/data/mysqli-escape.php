@@ -42,17 +42,22 @@ class Foo
             assertType('string', $row['email']);
         }
 
-        // (string) of a float/numeric can be non-numeric (e.g. 'INF', 'NAN'), so we can't infer the precise result-type
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string((string) $f));
         foreach ($result as $row) {
-            assertType('mixed', $row['adaid']);
-            assertType('mixed', $row['email']);
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
         }
 
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string((string) $n));
         foreach ($result as $row) {
-            assertType('mixed', $row['adaid']);
-            assertType('mixed', $row['email']);
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
+        }
+
+        $result = mysqli_query($mysqli, 'SELECT email, adaid FROM ada WHERE adaid='.mysqli_real_escape_string($mysqli, (string) $f));
+        foreach ($result as $row) {
+            assertType('int<-32768, 32767>', $row['adaid']);
+            assertType('string', $row['email']);
         }
 
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string($numericString));
@@ -61,11 +66,10 @@ class Foo
             assertType('string', $row['email']);
         }
 
-        // when quote() cannot return a numeric-string, we can't infer the precise result-type
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string($s));
-        assertType('mysqli_result|true', $result);
+        assertType('mysqli_result', $result);
 
         $result = $mysqli->query('SELECT email, adaid FROM ada WHERE adaid='.$mysqli->real_escape_string($nonE));
-        assertType('mysqli_result|true', $result);
+        assertType('mysqli_result', $result);
     }
 }

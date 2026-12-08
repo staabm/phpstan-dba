@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace staabm\PHPStanDba\PhpDoc;
 
+use mysqli;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\CallLike;
+use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
@@ -21,9 +23,25 @@ final class PhpDocUtil
     public static function matchTaintEscape($callLike, Scope $scope): ?string
     {
         if ($callLike instanceof CallLike) {
+            if (
+                $callLike instanceof FuncCall
+                && $callLike->name instanceof Name
+                && 'mysqli_real_escape_string' === strtolower($scope->resolveName($callLike->name))
+            ) {
+                return 'sql';
+            }
+
             $methodReflection = self::getMethodReflection($callLike, $scope);
         } else {
             $methodReflection = $callLike;
+        }
+
+        if (
+            null !== $methodReflection
+            && 'real_escape_string' === strtolower($methodReflection->getName())
+            && mysqli::class === $methodReflection->getDeclaringClass()->getName()
+        ) {
+            return 'sql';
         }
 
         // XXX does not yet support conditional escaping
