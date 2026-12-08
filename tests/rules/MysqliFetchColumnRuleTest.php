@@ -79,7 +79,7 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
                 39,
             ],
             [
-                'Column offset 7 is out of range; valid offsets are 0|1.',
+                'Column offset 1 may be out of range; valid offsets are 0|1.',
                 46,
             ],
             [
@@ -107,7 +107,7 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
                 79,
             ],
             [
-                'Column offset 7 is out of range; valid offsets are 0|1.',
+                'Column offset 1 may be out of range; valid offsets are 0|1.',
                 86,
             ],
             [
@@ -144,10 +144,6 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
                 39,
             ],
             [
-                'Column offset 7 is out of range; valid offsets are 0|1.',
-                46,
-            ],
-            [
                 'Column offset -2 is out of range; valid offsets are 0|1|2.',
                 65,
             ],
@@ -158,10 +154,6 @@ class MysqliFetchColumnRuleTest extends RuleTestCase
             [
                 'Column offset 3 is out of range; valid offsets are 0|1|2.',
                 79,
-            ],
-            [
-                'Column offset 7 is out of range; valid offsets are 0|1.',
-                86,
             ],
         ]);
     }

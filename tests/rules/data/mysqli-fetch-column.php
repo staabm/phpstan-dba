@@ -43,7 +43,7 @@ class Foo
             ? 'SELECT c_varchar255 FROM typemix'
             : 'SELECT c_smallint, c_float FROM typemix';
         $result2 = mysqli_query($mysqli, $query);
-        $col2_7 = $result2->fetch_column(7);
+        $col2_1 = $result2->fetch_column(1);
 
         // Unbounded range
         for($i=2; ; $i++) {
@@ -83,7 +83,7 @@ class Foo
             ? 'SELECT c_varchar255 FROM typemix'
             : 'SELECT c_smallint, c_float FROM typemix';
         $result2 = mysqli_query($mysqli, $query);
-        $col2_7 = mysqli_fetch_column($result2, 7);
+        $col2_1 = mysqli_fetch_column($result2, 1);
 
         // Unbounded range
         for($i=2; ; $i++) {
