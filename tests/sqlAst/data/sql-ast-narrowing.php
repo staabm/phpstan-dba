@@ -193,7 +193,7 @@ class Foo
 
         $stmt = $pdo->query('SELECT ifnull(c_int, c_float) as col from typemix');
         foreach ($stmt as $row) {
-            assertType("array{col: float, 0: float}", $row);
+            assertType("array{col: float<-2147483648.0, 2147483647.0>, 0: float<-2147483648.0, 2147483647.0>}", $row);
         }
 
         $stmt = $pdo->query('SELECT ifnull(c_float, 123.23) as col from typemix');
@@ -330,17 +330,17 @@ class Foo
     {
         $stmt = $pdo->query('SELECT concat(akid, 5000) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat(eladaid, 5000) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: (non-empty-string&numeric-string)|null, 0: (non-empty-string&numeric-string)|null}", $row);
+            assertType("array{col: numeric-string|null, 0: numeric-string|null}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat(eladaid, akid) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: (non-empty-string&numeric-string)|null, 0: (non-empty-string&numeric-string)|null}", $row);
+            assertType("array{col: numeric-string|null, 0: numeric-string|null}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat(eladaid, null) as col from ak');
@@ -358,22 +358,22 @@ class Foo
     {
         $stmt = $pdo->query('SELECT concat_ws(akid, 5000) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat_ws(eladaid, 5000) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat_ws(eladaid, akid) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat_ws(eladaid, null) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
 
         $stmt = $pdo->query('SELECT concat_ws("abc", akid, 5000) as col from ak');
@@ -497,7 +497,7 @@ class Foo
 
         $stmt = $pdo->query('SELECT lower(concat(akid, 5000)) as col from ak');
         foreach ($stmt as $row) {
-            assertType("array{col: non-empty-string&numeric-string, 0: non-empty-string&numeric-string}", $row);
+            assertType("array{col: numeric-string, 0: numeric-string}", $row);
         }
     }
 
