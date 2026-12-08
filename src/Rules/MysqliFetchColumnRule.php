@@ -15,6 +15,7 @@ use PHPStan\Reflection\ParametersAcceptorSelector;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\Type\UnionType;
 use PHPStan\Type\VerbosityLevel;
 use staabm\PHPStanDba\MysqliReflection\MysqliResultObjectType;
 
@@ -123,7 +124,18 @@ final class MysqliFetchColumnRule implements Rule
             return [];
         }
 
+        // if $column can be non-integer, don't report it as out of range.
+        // PHPStan will already complain about the mismatching arg type.
         $columnType = $scope->getType($columnArg->value);
+        if ($columnType instanceof UnionType) {
+            foreach ($columnType->getTypes() as $innerType) {
+                if (! $innerType->isInteger()->yes()) {
+                    return [];
+                }
+            }
+        } elseif (! $columnType->isInteger()->yes()) {
+            return [];
+        }
 
         $hasOffset = $numericRowType->hasOffsetValueType($columnType);
         if (! $this->reportMaybes && $hasOffset->maybe()) {

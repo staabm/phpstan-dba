@@ -89,6 +89,15 @@ class Foo
         for($i=2; ; $i++) {
             $col2_to_max = mysqli_fetch_column($result, $i);
         }
+    }
 
+    public function fetchNonIntegerColumn(mysqli $mysqli)
+    {
+        $result = mysqli_query($mysqli, 'SELECT c_varchar255, c_smallint, c_float FROM typemix');
+        $col_str = $result->fetch_column('string');
+        $col_str_or_1 = $result->fetch_column(rand() ? 'string' : 1);
+
+        $col_str = mysqli_fetch_column($result, 'string');
+        $col_str_or_1 = mysqli_fetch_column($result, rand() ? 'string' : 1);
     }
 }
