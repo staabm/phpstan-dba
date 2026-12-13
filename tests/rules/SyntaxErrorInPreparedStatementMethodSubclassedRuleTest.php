@@ -40,7 +40,7 @@ class SyntaxErrorInPreparedStatementMethodSubclassedRuleTest extends RuleTestCas
      */
     public function getExpectedErrors(): array
     {
-        $dbaReflector = getenv('DBA_REFLECTOR');
+        $dbaReflector = $_ENV['DBA_REFLECTOR'];
 
         switch ($dbaReflector) {
             case MysqliQueryReflector::NAME:
@@ -102,7 +102,7 @@ TEXT
                         20,
                     ],
                 ];
-            default: throw new \RuntimeException(sprintf('Unsupported DBA_REFLECTOR %s', $dbaReflector));
+            default: throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . var_export($dbaReflector, true));
         }
     }
 }

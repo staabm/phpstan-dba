@@ -38,7 +38,7 @@ class SyntaxErrorInQueryFunctionRuleTest extends RuleTestCase
      */
     public function getExpectedErrors(): array
     {
-        $dbaReflector = getenv('DBA_REFLECTOR');
+        $dbaReflector = $_ENV['DBA_REFLECTOR'];
         $platform = $_ENV['DBA_PLATFORM'];
 
         switch ($dbaReflector) {
@@ -108,7 +108,7 @@ TEXT
                         39,
                     ],
                 ];
-            default: throw new \RuntimeException(sprintf('Unsupported DBA_REFLECTOR %s', $dbaReflector));
+            default: throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . var_export($dbaReflector, true));
         }
     }
 
@@ -118,7 +118,7 @@ TEXT
             self::markTestSkipped('Test requires PHP 8.2.');
         }
 
-        if (MysqliQueryReflector::NAME !== getenv('DBA_REFLECTOR')) {
+        if (MysqliQueryReflector::NAME !== $_ENV['DBA_REFLECTOR']) {
             self::markTestSkipped('mysqli test only.');
         }
 

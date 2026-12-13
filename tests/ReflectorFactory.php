@@ -47,6 +47,7 @@ final class ReflectorFactory
         }
 
         // make env vars available to tests, in case non are defined yet
+        $_ENV['DBA_MODE'] = $mode;
         $_ENV['DBA_REFLECTOR'] = $reflector;
         $_ENV['DBA_PLATFORM'] = $platform;
 
