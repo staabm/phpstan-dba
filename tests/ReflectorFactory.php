@@ -46,11 +46,6 @@ final class ReflectorFactory
             $platform = getenv('DBA_PLATFORM') ?: $_ENV['DBA_PLATFORM'] ?? '';
         }
 
-        // make env vars available to tests, in case non are defined yet
-        $_ENV['DBA_MODE'] = $mode;
-        $_ENV['DBA_REFLECTOR'] = $reflector;
-        $_ENV['DBA_PLATFORM'] = $platform;
-
         // we need to record the reflection information in both, phpunit and phpstan since we are replaying it in both CI jobs.
         // in a regular application you will use phpstan-dba only within your phpstan CI job, therefore you only need 1 cache-file.
         // phpstan-dba itself is a special case, since we are testing phpstan-dba with phpstan-dba.
@@ -67,6 +62,11 @@ final class ReflectorFactory
             file_put_contents($cacheFile, ''); // clear cache
             $mode = substr($mode, 6);
         }
+
+        // Expose the effective mode after handling the cache reset prefix.
+        $_ENV['DBA_MODE'] = $mode;
+        $_ENV['DBA_REFLECTOR'] = $reflector;
+        $_ENV['DBA_PLATFORM'] = $platform;
 
         $reflectionCache = ReflectionCache::create(
             $cacheFile
