@@ -7,7 +7,6 @@ namespace staabm\PHPStanDba\Tests;
 use Composer\InstalledVersions;
 use Composer\Semver\VersionParser;
 use PHPStan\Testing\TypeInferenceTestCase;
-use function getenv;
 
 class DbaInferenceTest extends TypeInferenceTestCase
 {
@@ -25,14 +24,14 @@ class DbaInferenceTest extends TypeInferenceTestCase
         yield from $this->gatherAssertTypes(__DIR__ . '/data/inference-placeholder.php');
 
         // for some reason does not work in pgsql
-        if ('pdo-pgsql' !== getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' !== $_ENV['DBA_REFLECTOR']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/bug-680.php');
         }
 
         // make sure class constants can be resolved
         yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo.php');
 
-        if ('pdo-pgsql' === getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' === $_ENV['DBA_REFLECTOR']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo-pgsql.php');
             yield from $this->gatherAssertTypes(__DIR__ . '/data/typemix-pgsql.php');
         } else {
@@ -41,7 +40,7 @@ class DbaInferenceTest extends TypeInferenceTestCase
         }
 
         // DbaApi related tests cannot be replayed, because cache file keys do not reflect the used DbaApi
-        if (ReflectorFactory::MODE_RECORDING === getenv('DBA_MODE')) {
+        if (ReflectorFactory::MODE_RECORDING === $_ENV['DBA_MODE']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/dibi.php');
         }
 
@@ -53,7 +52,7 @@ class DbaInferenceTest extends TypeInferenceTestCase
         yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo-stmt-execute.php');
 
         // the mysqli queries are only recorded in the mysqli reflector cache
-        if ('mysqli' === getenv('DBA_REFLECTOR')) {
+        if ('mysqli' === $_ENV['DBA_REFLECTOR']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/mysqli.php');
             yield from $this->gatherAssertTypes(__DIR__ . '/data/mysqli-union-result.php');
 
@@ -69,7 +68,7 @@ class DbaInferenceTest extends TypeInferenceTestCase
         yield from $this->gatherAssertTypes(__DIR__ . '/data/runMysqlQuery.php');
 
         // TODO pgsql: doesn't resolve null?
-        if ('pdo-pgsql' !== getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' !== $_ENV['DBA_REFLECTOR']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/query-alias.php');
         }
 
@@ -84,7 +83,7 @@ class DbaInferenceTest extends TypeInferenceTestCase
         yield from $this->gatherAssertTypes(__DIR__ . '/data/bug372.php');
         yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo-cte.php');
 
-        if ('pdo-pgsql' === getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' === $_ENV['DBA_REFLECTOR']) {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo-cte-pgsql.php');
         } else {
             yield from $this->gatherAssertTypes(__DIR__ . '/data/pdo-cte-mysql.php');

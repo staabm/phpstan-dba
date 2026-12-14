@@ -35,7 +35,7 @@ class SyntaxErrorInQueryMethodRuleTest extends RuleTestCase
 
     public function testSyntaxErrorInQueryRule(): void
     {
-        if (MysqliQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        if (MysqliQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             $errSelect = "Query error: Unknown column 'doesNotExist' in 'field list' (1054).";
             $errWhere = "Query error: Unknown column 'doesNotExist' in 'where clause' (1054).";
             $errOrder = "Query error: Unknown column 'doesNotExist' in 'order clause' (1054).";
@@ -126,7 +126,7 @@ class SyntaxErrorInQueryMethodRuleTest extends RuleTestCase
                     155,
                 ],
             ];
-        } elseif (PdoMysqlQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        } elseif (PdoMysqlQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             if ('mariadb' === $_ENV['DBA_PLATFORM']) {
                 self::markTestSkipped("We don't test all variants of expectations for all drivers");
             }
@@ -205,7 +205,7 @@ class SyntaxErrorInQueryMethodRuleTest extends RuleTestCase
                     155,
                 ],
             ];
-        } elseif (PdoPgSqlQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        } elseif (PdoPgSqlQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             $expected = [
                 [
                     'Query error: SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "freigabe1u1"
@@ -329,7 +329,7 @@ LINE 1: SELECT email adaid WHERE gesperrt freigabe1u1 FROM ada LIMIT...
                 ],
             ];
         } else {
-            throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . getenv('DBA_REFLECTOR'));
+            throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . var_export($_ENV['DBA_REFLECTOR'], true));
         }
 
         $this->analyse([__DIR__ . '/data/syntax-error-in-query-method.php'], $expected);
@@ -341,14 +341,14 @@ LINE 1: SELECT email adaid WHERE gesperrt freigabe1u1 FROM ada LIMIT...
             self::markTestSkipped('Doctrine DBAL 3.x test only.');
         }
 
-        if (MysqliQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        if (MysqliQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             $expected = [
                 [
                     "Query error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL/MariaDB server version for the right syntax to use near 'freigabe1u1 FROM ada LIMIT 0' at line 1 (1064).",
                     12,
                 ],
             ];
-        } elseif (PdoMysqlQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        } elseif (PdoMysqlQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             if ('mariadb' === $_ENV['DBA_PLATFORM']) {
                 self::markTestSkipped("We don't test all variants of expectations for all drivers");
             }
@@ -359,7 +359,7 @@ LINE 1: SELECT email adaid WHERE gesperrt freigabe1u1 FROM ada LIMIT...
                     12,
                 ],
             ];
-        } elseif (PdoPgSqlQueryReflector::NAME === getenv('DBA_REFLECTOR')) {
+        } elseif (PdoPgSqlQueryReflector::NAME === $_ENV['DBA_REFLECTOR']) {
             $expected = [
                 [
                     'Query error: SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "freigabe1u1"
@@ -369,7 +369,7 @@ LINE 1: SELECT email adaid WHERE gesperrt freigabe1u1 FROM ada LIMIT...
                 ],
             ];
         } else {
-            throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . getenv('DBA_REFLECTOR'));
+            throw new \RuntimeException('Unsupported DBA_REFLECTOR ' . var_export($_ENV['DBA_REFLECTOR'], true));
         }
 
         $this->analyse([__DIR__ . '/data/syntax-error-in-query-method-dbal3.php'], $expected);
@@ -381,7 +381,7 @@ LINE 1: SELECT email adaid WHERE gesperrt freigabe1u1 FROM ada LIMIT...
             self::markTestSkipped('Test requires PHP 8.2.');
         }
 
-        if (MysqliQueryReflector::NAME !== getenv('DBA_REFLECTOR')) {
+        if (MysqliQueryReflector::NAME !== $_ENV['DBA_REFLECTOR']) {
             self::markTestSkipped('mysqli test only.');
         }
 
