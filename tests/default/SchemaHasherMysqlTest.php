@@ -21,11 +21,11 @@ class SchemaHasherMysqlTest extends TestCase
 
     protected function setUp(): void
     {
-        if (! \in_array(getenv('DBA_REFLECTOR'), ['mysqli', 'pdo-mysql'], true)) {
+        if (! \in_array($_ENV['DBA_REFLECTOR'], ['mysqli', 'pdo-mysql'], true)) {
             self::markTestSkipped('MySQL reflector required.');
         }
 
-        if (! \in_array(getenv('DBA_MODE'), [ReflectorFactory::MODE_RECORDING, ReflectorFactory::MODE_REPLAY_AND_RECORDING], true)) {
+        if (! \in_array($_ENV['DBA_MODE'], [ReflectorFactory::MODE_RECORDING, ReflectorFactory::MODE_REPLAY_AND_RECORDING], true)) {
             self::markTestSkipped('Hashing a schema requires a database connection.');
         }
 

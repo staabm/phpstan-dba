@@ -57,11 +57,11 @@ class QueryPlanAnalyzerRuleTest extends RuleTestCase
 
     public function testNotUsingIndex(): void
     {
-        if ('pdo-pgsql' === getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' === $_ENV['DBA_REFLECTOR']) {
             self::markTestSkipped('query plan analyzer is not yet implemented for pgsql');
         }
 
-        if (ReflectorFactory::MODE_RECORDING !== getenv('DBA_MODE')) {
+        if (ReflectorFactory::MODE_RECORDING !== $_ENV['DBA_MODE']) {
             self::markTestSkipped('query plan analyzer requires a active database connection');
         }
 
@@ -112,11 +112,11 @@ class QueryPlanAnalyzerRuleTest extends RuleTestCase
 
     public function testNotUsingIndexInDebugMode(): void
     {
-        if ('pdo-pgsql' === getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' === $_ENV['DBA_REFLECTOR']) {
             self::markTestSkipped('query plan analyzer is not yet implemented for pgsql');
         }
 
-        if (ReflectorFactory::MODE_RECORDING !== getenv('DBA_MODE')) {
+        if (ReflectorFactory::MODE_RECORDING !== $_ENV['DBA_MODE']) {
             self::markTestSkipped('query plan analyzer requires a active database connection');
         }
 

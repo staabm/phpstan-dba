@@ -14,7 +14,7 @@ final class SchemaHasherPgsqlTest extends TestCase
 
     public function testSchemaHashChangesWithTableColumns(): void
     {
-        if ('pdo-pgsql' !== getenv('DBA_REFLECTOR')) {
+        if ('pdo-pgsql' !== $_ENV['DBA_REFLECTOR']) {
             self::markTestSkipped('PostgreSQL reflector required.');
         }
 
