@@ -86,6 +86,13 @@ Simulated query: EXPLAIN REPLACE INTO `ada` SET email="test" WHERE adaid = 1',
          'code' => '42S02',
       )),
     ),
+    'EXPLAIN UPDATE `ada` SET email = "multi
+line" WHERE `email`= \'value\' AND `email` = "value";' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
+    ),
     'EXPLAIN UPDATE `ada` SET email="test" WHERE adaid = 1' => 
     array (
       'error' => 
@@ -112,6 +119,19 @@ Simulated query: EXPLAIN REPLACE INTO `ada` SET email="test" WHERE adaid = 1',
       \staabm\PHPStanDba\Error::__set_state(array(
          'message' => 'SQLSTATE[42S02]: Base table or view not found: 1146 Table \'phpstan_dba.package\' doesn\'t exist',
          'code' => '42S02',
+      )),
+    ),
+    'SELECT
+                ada.*,
+                COALESCE(NULLIF(email, ""), email) AS email
+            FROM ada
+                INNER JOIN ak ON (ak.adaid = ada.adaid AND ak.akid = \'1\')
+            WHERE adaid = 1 ORDER BY COALESCE(NULLIF(email, ""), email) ASC' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Error::__set_state(array(
+         'message' => 'SQLSTATE[42S22]: Column not found: 1054 Unknown column \'ak.adaid\' in \'on clause\'',
+         'code' => '42S22',
       )),
     ),
     'SELECT * FROM 1' => 
@@ -349,6 +369,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT adaid FROM ada WHERE email=\'1970-01-01\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -376,6 +399,16 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
         array (
           'type-description' => 'array{email: string}',
         ),
+        5 => 
+        array (
+          'type-description' => 'array{email: string, 0: string}',
+        ),
+      ),
+    ),
+    'SELECT email FROM ada WHERE adaid = \'1\'' => 
+    array (
+      'result' => 
+      array (
         5 => 
         array (
           'type-description' => 'array{email: string, 0: string}',
@@ -413,6 +446,14 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
           'type-description' => 'array{email: string}',
         ),
       ),
+    ),
+    'SELECT email FROM adasd WHERE adaid = \'1\'' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Error::__set_state(array(
+         'message' => 'SQLSTATE[42S02]: Base table or view not found: 1146 Table \'phpstan_dba.adasd\' doesn\'t exist',
+         'code' => '42S02',
+      )),
     ),
     'SELECT email adaid
             WHERE gesperrt = \'1\' AND email LIKE \'%@example.com\'
@@ -567,9 +608,6 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada' => 
     array (
-      'error' => 
-      \staabm\PHPStanDba\Valid::__set_state(array(
-      )),
       'result' => 
       array (
         5 => 
@@ -588,6 +626,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -598,6 +639,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\' OR adaid = \'1\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -608,6 +652,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\' OR adaid = \'1\' and email = \'hello world\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -618,6 +665,9 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
     ),
     'SELECT email, adaid FROM ada WHERE adaid = \'1\' and email = \'hello world\'' => 
     array (
+      'error' => 
+      \staabm\PHPStanDba\Valid::__set_state(array(
+      )),
       'result' => 
       array (
         5 => 
@@ -784,6 +834,14 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
         ),
       ),
     ),
+    'SELECT emial FROM ada WHERE adaid = \'1\'' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Error::__set_state(array(
+         'message' => 'SQLSTATE[42S22]: Column not found: 1054 Unknown column \'emial\' in \'field list\'',
+         'code' => '42S22',
+      )),
+    ),
     'SELECT first.adaid
              FROM ada first
              JOIN ada second ON second.adaid = first.adaid
@@ -795,12 +853,29 @@ Simulated query: SELECT FROM WHERE LIMIT 0',
          'code' => '23000',
       )),
     ),
+    'SELECT payload ->> \'$."dash-separated"\' = \'bar\' FROM ada WHERE \'foo\'' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Error::__set_state(array(
+         'message' => 'SQLSTATE[42S22]: Column not found: 1054 Unknown column \'payload\' in \'field list\'',
+         'code' => '42S22',
+      )),
+    ),
     'SELECT with syntax error GROUPY by x' => 
     array (
       'error' => 
       \staabm\PHPStanDba\Error::__set_state(array(
          'message' => 'SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL/MariaDB server version for the right syntax to use near \'with syntax error GROUPY by x LIMIT 0\' at line 1',
          'code' => '42000',
+      )),
+    ),
+    'Select * from ada
+            where adakzid = 15' => 
+    array (
+      'error' => 
+      \staabm\PHPStanDba\Error::__set_state(array(
+         'message' => 'SQLSTATE[42S22]: Column not found: 1054 Unknown column \'adakzid\' in \'where clause\'',
+         'code' => '42S22',
       )),
     ),
   ),
